@@ -21,18 +21,3 @@ require (
 	golang.org/x/sync v0.7.0 // indirect
 	golang.org/x/text v0.16.0 // indirect
 )
-
-// These replace directives only exist because this sandbox's network
-// allowlist doesn't include the vanity import domains (gorm.io,
-// golang.org). They resolve to the exact same code via GitHub mirrors.
-// Safe to delete this replace block on a machine with normal internet
-// access — `go mod tidy` will resolve the same versions directly.
-replace (
-	golang.org/x/crypto => github.com/golang/crypto v0.24.0
-	golang.org/x/sync => github.com/golang/sync v0.1.0
-	golang.org/x/text => github.com/golang/text v0.16.0
-	gopkg.in/check.v1 => github.com/go-check/check v0.0.0-20201130134442-10cb98267c6c
-	gopkg.in/yaml.v3 => github.com/go-yaml/yaml v3.0.1+incompatible
-	gorm.io/driver/postgres => github.com/go-gorm/postgres v1.5.9
-	gorm.io/gorm => github.com/go-gorm/gorm v1.25.10
-)
