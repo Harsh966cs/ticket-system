@@ -149,19 +149,22 @@ open -> in_progress -> closed
   token can't be forged by switching to `alg: none`.
 - **Passwords** are hashed with bcrypt (`bcrypt.DefaultCost`) before being
   stored; the raw password is never persisted or returned in any response.
-- **`go.mod` replace block**: this environment's outbound network allowlist
-  doesn't include some vanity import domains (`gorm.io`, `golang.org`,
-  `gopkg.in`), so the `replace` directives point those modules at their
-  GitHub mirrors instead. They resolve to identical code — safe to delete
-  on a machine with normal internet access, `go mod tidy` will re-resolve
-  the same versions directly.
+- **Database**: [Neon](https://neon.tech) (free, managed Postgres) is used
+  for the deployed instance, since its free tier doesn't expire. Locally,
+  any Postgres instance works — see `.env.example`.
 
 ## Deployment
 
-This part is intentionally left for you to fill in (Railway, Render, Fly.io,
-etc. all have free tiers that support Docker/Go deployments). Once deployed,
-update this section with:
+- **GitHub repo**: https://github.com/YOUR_USERNAME/ticket-system
+- **Deployed application URL**: https://ticket-system-j7ia.onrender.com
+- **Public health check URL**: https://ticket-system-j7ia.onrender.com/health
 
-- Deployed application URL
-- Public `/health` URL
-# ticket-system
+Hosted on [Render](https://render.com) (free web service tier, deployed
+directly from the Dockerfile in this repo) with [Neon](https://neon.tech)
+as the free managed Postgres database. `DATABASE_URL` and `JWT_SECRET` are
+set as environment variables in the Render dashboard, not committed to the
+repo.
+
+**Note:** the free Render tier spins down after 15 minutes of inactivity,
+so the first request after idling may take 30–60 seconds to respond while
+the service wakes back up. Subsequent requests are fast.
